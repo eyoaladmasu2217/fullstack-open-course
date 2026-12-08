@@ -28,10 +28,19 @@ const Header = (props) => {
 const Content = (props) => {
   return (
     <div>
-      <p>Fundamentals of React {props.exercises1}</p>
-      <p>Using props to pass data {props.exercises2}</p>
-      <p>State of a component {props.exercises3}</p>
+      <Part name={props.part1} exercises={props.exercises1} />
+      <Part name={props.part2} exercises={props.exercises2} />
+      <Part name={props.part3} exercises={props.exercises3} />
     </div>
+  )
+}
+
+const Part = (props) => {
+  return (
+    <>
+      <p>{props.name} {props.exercises}</p>
+    </>
+ 
   )
 }
 
