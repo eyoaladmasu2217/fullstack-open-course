@@ -7,22 +7,21 @@ const App = () => {
         name: 'Fundamentals of React',
         exercises: 10
       },
-    {
-      name: 'Using props to pass data',
-      exercises: 7
-    },
-    {
-      name: 'State of a component',
-      exercises: 14
-    }
-  
-  ]
-}
+      {
+        name: 'Using props to pass data',
+        exercises: 7
+      },
+      {
+        name: 'State of a component',
+        exercises: 14
+      }
+    ]
+  }
     return (
     <div>
       <Header course={course} />
       <Content parts={course.parts} />
-      <Total parts={parts} />
+      <Total parts={course.parts} />
     </div>
   )
 }
@@ -30,7 +29,7 @@ const App = () => {
 const Header = (props) => {
   return (
     <div>
-      <h1>{props.course}</h1>
+      <h1>{props.course.name}</h1>
     </div>
   )
 }
@@ -38,9 +37,9 @@ const Header = (props) => {
 const Content = (props) => {
   return (
     <div>
-      <Part name={props.part1} exercises={props.exercises1} />
-      <Part name={props.part2} exercises={props.exercises2} />
-      <Part name={props.part3} exercises={props.exercises3} />
+      {props.parts.map((part) => (
+        <Part key={part.name} name={part.name} exercises={part.exercises} />
+      ))}
     </div>
   )
 }
@@ -50,7 +49,6 @@ const Part = (props) => {
     <>
       <p>{props.name} {props.exercises}</p>
     </>
- 
   )
 }
 
